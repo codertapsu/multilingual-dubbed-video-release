@@ -37,6 +37,43 @@ opens this screen on the target language, with **Back to the new project** at
 the top; the form keeps everything entered in it while you are away (in memory
 until the app closes, cleared once the project is created).
 
+### Reading a text aloud
+
+**Công cụ / Tools → Đọc văn bản / Read aloud** has a voice read a text, with no
+project, and saves the reading as an audio file. The Voices screen leads there
+too: **Đọc văn bản / Read a text aloud** at the top, and **Read a text** beside
+every installed voice and every voice of your own.
+
+- Paste or type the text: up to 100,000 characters, about two hours of speech.
+  A blank line starts a new paragraph. The screen counts the sentences and
+  estimates the length as you type.
+- Choose the voice (your own voices first, then your favourites) and press
+  **Listen**: it plays the first sentence of your text in that voice. A voice
+  that speaks many languages asks which language the text is in.
+- **Speed** from 0.5× to 2×. A voice that cannot change its own speed is
+  stretched, at the same pitch. The **pauses** after each sentence and each
+  paragraph stay as set at any speed.
+- **Format**: MP3 (plays everywhere), M4A (AAC), Opus (the smallest files for
+  speech), Ogg Vorbis, FLAC or WAV (lossless). Only the formats this computer's
+  FFmpeg can write are offered. A lossy format has a quality choice; the
+  recommended one already sounds like the voice itself.
+- **Loudness**: podcast and audiobook −16 LUFS (the default), YouTube and
+  Spotify −14, TV and radio −23, or unchanged.
+- **Also save subtitles (.srt)**: each sentence on screen while it is said, for
+  a video made from the reading.
+
+**Read aloud** starts it. The reading goes on if you leave the screen: it shows
+in the activity list, and the screen picks it up again when you come back.
+**Save as…** writes the audio (and the .srt beside it) where you choose, and
+**Show in folder** opens that folder. Until it is saved, a reading is kept for a
+day in VideoDubber's temporary files, while the app stays open. Sentences the
+same voice has already said with the same words come from the cache instead of
+being said again. Nothing leaves the computer unless you choose an OpenAI voice,
+which the list marks "cloud, billed": your text is then sent to OpenAI and
+billed to your key.
+
+An AI agent does the same over MCP with `read_aloud` (see MCP.md).
+
 ### Engines
 
 | Engine | Voices | Languages | Runs on | Download |

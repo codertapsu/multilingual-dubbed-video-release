@@ -679,6 +679,27 @@ new projects then start in the default folder until you choose one again.
 In the browser version there is no folder picker: type or paste the folder's
 full path.
 
+### The app's functions on their own (Tools)
+
+**Công cụ / Tools** in the top bar lists what the app can do without a project.
+
+- **Read aloud**: a voice of your choice reads a text you paste and saves it as
+  MP3, M4A, Opus, Ogg, FLAC or WAV, with an optional .srt. How it works, step by
+  step: [Reading a text aloud](VOICES.md#reading-a-text-aloud).
+- **Transcribe**: the speech of a video or a sound file becomes subtitles (SRT,
+  VTT) or plain text. Choose the file and the language spoken in it (the app
+  does not guess it). *Automatic* uses the speech-to-text engine recommended for
+  this computer, or the one chosen in Settings; a larger model hears more
+  accurately and takes longer. A transcript runs like the first steps of a dub:
+  it waits its turn behind running dubs, can be paused, continues after the app
+  restarts, and appears on the Projects page with a *Transcript* badge. Who
+  speaks is not detected. When it is done, choose **Subtitles (SRT)**,
+  **Subtitles (VTT)** or **Text (TXT)** and where to save it: SRT works in almost
+  every player and video editor, VTT in web players, and the text is the words
+  alone, one line each. A finished download has a **Transcribe** button too.
+
+The Voices screen and the source video download are there too.
+
 ---
 
 ## 5. Downloading a source video

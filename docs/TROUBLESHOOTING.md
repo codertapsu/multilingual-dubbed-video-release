@@ -342,6 +342,7 @@ contract points at this page.
 | `SOURCE_RATE_LIMITED` | The video site is limiting requests from this computer | Too many requests, or the site's risk control (Bilibili HTTP 412, code -352/-412) | Nothing: the download waits 20/45/90 s and retries by itself; after that, Retry later | [#source-rate-limited](#source-rate-limited) |
 | `SOURCE_LOGIN_REQUIRED` | The video needs a signed-in account | Members-only, paid or charging-exclusive video | Give VideoDubber your Bilibili cookie (Download screen → Source account, or Mother Claude) | [#source-login-required](#source-login-required) |
 | `SOURCE_UNAVAILABLE` | The site does not offer the video | Removed, private, under review, or region-locked | Open the link in a browser; nothing to retry | [#source-unavailable](#source-unavailable) |
+| `SOURCE_MEDIA_REFUSED` | The site's video servers refused the files | Fresh links were refused too: the site changed how it serves files, or refuses this computer for now | Retry later (it continues from its bytes); if every video fails, pick a lower quality and send a support bundle | [#source-media-refused](#source-media-refused) |
 | `DISK_FULL` | No room for the download | The drive with the downloads folder is full | Free space, or move the projects folder (the downloads move with it) | [#disk-full](#disk-full) |
 | `OUTPUT_NOT_WRITABLE` | Can't write output/workspace | Permissions / missing dir / disk full | Fix permissions; ensure `VIDEODUBBER_PROJECTS_DIR` is writable; free space | [#output_not_writable](#output_not_writable) |
 | `WORKER_UNAVAILABLE` | A worker didn't respond | Worker not started / wrong port / crashed | Start the worker; check the `*_WORKER_URL` | [#worker_unavailable](#worker_unavailable) |
@@ -694,6 +695,22 @@ The site answered that it does not offer this video: removed (Bilibili's "啥都
 -404), private or visible to its uploader only, still under review, or not
 available in your region (-10403). Retrying does not help; open the link in a
 browser to see what the site says.
+
+<a id="source-media-refused"></a>
+
+### `SOURCE_MEDIA_REFUSED`
+
+The video's page answered, but the servers that hold its files (Bilibili's
+bilivideo.com and akamaized.net mirrors) refused them, and refused the new links
+the download asked the site for, twice. A download asks for its files a piece at
+a time, as a browser does; that is what these servers require since December
+2026, and a server that limits the size of a piece is asked for smaller ones
+before a link counts as refused.
+
+Press **Retry** later: the download continues from the bytes it already has. If
+every video fails this way, the site has changed how it serves files again:
+choose a lower quality meanwhile (signed out, Bilibili serves up to 720p as
+one file), and export a support bundle from Help so the download can be fixed.
 
 <a id="disk-full"></a>
 
