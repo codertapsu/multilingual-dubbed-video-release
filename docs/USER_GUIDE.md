@@ -203,7 +203,10 @@ as "Đông Dương", which is Indochina; 香江 as "Hương Giang" instead of H�
 this story (**Words to avoid** in the editor's Project tab: in a period drama,
 "tôi" or "bạn" where the characters say "ta" and "ngươi"; **Fill in for a
 period drama (cổ trang)** adds the usual ones, with phrases such as "anh hùng"
-that hold one and are fine). Names the world writes in Latin letters
+that hold one and are fine). A character can also have words of their own to
+avoid: **Never says** in their row of the character sheet's cast (a boy who
+calls himself "em" and his friend "Bưu ca" never says "tao" or "mày"), checked
+in that character's lines only. Names the world writes in Latin letters
 (Eisenhower, Satan, Hiroshima, Nagasaki, the Zero fighter) are left as they
 are, and so is a line whose words need no mark ("Anh em xung quanh"). A failing line is repaired by the review model or the
 Gemma chat model during translation, and once more just before any voice is
@@ -232,7 +235,10 @@ voices and says how many lines are left; fix them in the editor and press
 
 Lines whose voice cannot fit their time even at the fastest speed allowed are
 a warning too, with the lines named: shorten them in the editor, or allow a
-faster speed.
+faster speed. When the same person speaks the next line, the app lets the line
+run on into it instead and starts the next one a little later (at most three
+quarters of a second), so the two never play over each other; the editor draws
+the later clip where it plays.
 
 <a id="pausing-a-dub"></a>
 
@@ -378,7 +384,9 @@ did it and when; **Show the changes** lists the lines before and after.
 **Undo** puts those lines back as they were, speakers included, and the undo is
 an entry of its own that can be undone in turn. An undo is refused, with the
 reason, when its lines were changed again afterwards: undo the later changes
-first, newest first. The last 200 changes of each project are kept.
+first, newest first. The last 200 changes of each project are kept. An AI
+assistant merging lines that belong together (a subtitle read twice, a
+sentence cut in two) shows as **Merged N lines into one**, undone as one.
 
 ### Hiding a watermark and the video's own subtitles
 
@@ -453,7 +461,7 @@ My voices: casting then gives it to one main character at most, never to the
 minor speakers and never as the voice of every speaker who has none.
 
 **Lead voices** (top of the Voices screen) are the voices you want for the main
-characters: up to three for men and three for women, in order, from your own
+characters: up to six for men and six for women, in order, from your own
 voices and the installed built-in ones. **Choose voices by gender** gives them,
 in that order, to the characters heard most: your first voice for men to the
 man heard most, the second to the next, and the same for women; your other
@@ -470,6 +478,24 @@ the sheet says so: "narrator", "người dẫn truyện", "giọng hệ thống"
 thống", "旁白") gets a built-in voice, never a lead voice or one of your clones,
 even when it is heard more than anyone else. A voice you swap onto a speaker
 before applying is that speaker's alone: casting gives it to nobody else.
+
+**Cast only these voices (a voice palette)**, in the Cast section and in New
+project (a preset saved from it keeps it), keeps a whole video or series to a
+few voices you choose, each shared by several characters. The first voices of
+each gender go to the characters heard most (**Use my lead voices** fills it
+from your lead voices); everyone else gets the palette's voice that clashes
+least, so characters who answer each other or are heard in the same minutes
+get different voices where possible. The notes name the pairs that still share
+a voice where they meet: more voices in the palette, or a swap, tells them
+apart. A gender with no voice in the palette is cast as usual. A dub waiting in
+the queue takes a new cast where it waits, until it starts voicing.
+
+The gender comes from how high the voice is: a man speaking high or in a
+put-on voice (a clown, a cartoon animal) can be taken for a woman, so check the
+genders before applying, and swap where needed. In an animation one actor
+often voices several characters, and characters with alike voices can come out
+as one speaker: speaker detection cannot tell them apart, but you can, from
+the lines. Set the right **Speaker** on their lines in the Line tab.
 
 ### Getting the finished file
 
@@ -685,7 +711,10 @@ full path.
 
 - **Read aloud**: a voice of your choice reads a text you paste and saves it as
   MP3, M4A, Opus, Ogg, FLAC or WAV, with an optional .srt. How it works, step by
-  step: [Reading a text aloud](VOICES.md#reading-a-text-aloud).
+  step: [Reading a text aloud](VOICES.md#reading-a-text-aloud). With
+  **Expression** on, a style, a tone and marks in the text such as `[ngừng 1s]`
+  or `[chậm]…[/chậm]` set the pauses, the pace and the emphasis, with no AI:
+  [Expression](VOICES.md#expression-pauses-pace-tone-and-emphasis).
 - **Transcribe**: the speech of a video or a sound file becomes subtitles (SRT,
   VTT) or plain text. Choose the file and the language spoken in it (the app
   does not guess it). *Automatic* uses the speech-to-text engine recommended for
@@ -787,6 +816,12 @@ with 15–20-minute parts; the others are dubbed whole. The parts are made and
 dubbed right away: to check a video's cuts first, dub it from New project
 instead (see [Splitting a long video into parts](#splitting-a-long-video)).
 
+Each project is named after its download's title. An AI assistant (connected
+under Settings → Claude) can give them names of your choice when it makes them,
+and rename a project later, also while it waits in the queue or stops for you
+to check it: a series renamed before its parts are made gives them the new
+name, and so does a save folder named after it.
+
 ### Using the subtitles the site published
 
 Many Bilibili videos come with subtitles: the uploader's own, or Bilibili's AI
@@ -828,6 +863,14 @@ The app finds the subtitles' place in the picture by itself (or uses the band
 you set under Picture). If it finds none, or cannot read enough of them, the
 speech is transcribed as usual and a warning says why. Speaker detection,
 translation and everything after work as for any transcript.
+
+Only the subtitle's own text is read: a title card, a chat bubble or a letter
+shown beside it stays out of the line, and a subtitle read twice across a fade
+becomes one line. A subtitle read with little confidence (a stylised title, a
+blurred frame) makes a line marked **Unsure read** in the editor, listed under
+**Issues**: check its words against the picture, then fix it or keep it as it
+is. Reading a long video can be paused, or the app closed: it goes on from
+where it was.
 
 **A transcript read before 0.28.0 may lack about one subtitle in ten.** Until
 0.28.0, two subtitles of the same width shown one after the other in the same

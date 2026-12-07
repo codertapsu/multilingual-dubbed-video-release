@@ -74,6 +74,45 @@ billed to your key.
 
 An AI agent does the same over MCP with `read_aloud` (see MCP.md).
 
+#### Expression: pauses, pace, tone and emphasis
+
+**Biểu cảm / Expression** makes a reading sound less flat. It stays off until you
+turn it on, uses no AI and sends nothing anywhere: the voice reads as usual, then
+the app shapes the sound. Dubbing never uses it.
+
+- **Style**: Audiobook, Storytelling, News or Calm sets the speed, the pauses and
+  the tone at once. Change any of them afterwards and the style becomes Custom.
+- **Tone of the whole reading**: calm, warm, happy, excited, sad or serious. A
+  tone changes the pace, the pitch and the colour of the voice a little.
+- **Pause by punctuation**: a little longer after a question or an exclamation,
+  longer after an ellipsis, and at a colon or a dash inside a long sentence.
+- **Marks in the text**: words in square brackets. Write them by hand, or with
+  the toolbar over the text: select some words, then press a button. Vietnamese
+  and English words both work.
+
+| Mark | What it does |
+|---|---|
+| `[ngừng 1s]` · `[pause 500ms]` | A pause where it stands, up to 30 s. |
+| `[chậm]…[/chậm]` · `[nhanh]…[/nhanh]` | Slower (85 %) or faster (115 %). `[chậm 70%]` or `[tốc độ 1.2x]` sets the pace. |
+| `[to]…[/to]` · `[nhỏ]…[/nhỏ]` | Louder (+3 dB) or softer (−4 dB). `[to 6dB]` sets how much. |
+| `[giọng cao]…[/giọng cao]` · `[giọng trầm]…[/giọng trầm]` | A little higher or lower (1.5 semitones). `[giọng cao 3]` sets how much. |
+| `[nhấn]…[/nhấn]` | Emphasis: a little slower, louder and higher, with a short beat before. |
+| `[buồn]…[/buồn]`, and the other tones | Another tone for one passage. |
+| `[cười]` · `[thở dài]` · `[hắng giọng]` | A laugh, a sigh, clearing the throat. Only VieNeu 3.8 voices make them (experimental); other voices leave them out. On a voice of your own (a clone), a sound often garbles the word right after it, so listen and keep sounds rare. |
+
+`[/]` closes the passage opened last. Square brackets that are not a mark, such
+as a chapter title `[Chương 1]`, are read as written, and the screen lists them.
+Turn off **Read the marks in the text** when a text has many brackets of its
+own. Without Expression, every bracket is read as written.
+
+A sentence is still voiced once and kept: changing a tone, a pace or a pause
+voices nothing again, it only reshapes the sentences already said. A mark that
+starts or ends inside a sentence cuts it there with a short break, and each piece
+is voiced on its own; the subtitles keep the sentence whole. **Listen** plays
+the voice alone, without the shaping. The pitch is changed by the app: with
+Rubber Band in FFmpeg (the Windows build) the voice keeps its timbre; without it
+(the macOS build), a pitch change also moves the timbre slightly.
+
 ### Engines
 
 | Engine | Voices | Languages | Runs on | Download |
@@ -108,6 +147,72 @@ download; a speaker is the voice id plus `#index` (`en_GB-vctk-medium#12`).
 | Unclear | The source does not state a licence; the tooltip links the model card. Check it before commercial use. |
 
 The badge is the catalog's reading of the upstream model card, not legal advice.
+
+## Casting: which speaker gets which voice
+
+**Choose voices by gender** (the editor's Project tab → Cast; MCP `cast_voices`)
+gives every detected speaker a voice. The screen is in the
+[user guide](USER_GUIDE.md#voices-for-minor-speakers); these are its rules
+(`voices/casting.ts`, `voices/castGroups.ts`, `voices/speakerCast.ts`).
+
+- **Characters, not speaker ids.** The speaker ids the character sheet gives one
+  name are ranked by their talk time together and get one voice.
+- **The user's lead voices first** (Voices → Lead voices, up to six per gender,
+  in order) to the most-heard characters, then their other confirmed clones, then
+  the built-in voices. A narrator or a system voice takes neither a lead nor a
+  clone. The reply's candidates (the voices a swap or a pool may use) list the
+  lead voices first and mark them `lead`: the list read as if every clone were
+  offered alike (claude-dubber, 2026-12-07). Every confirmed clone stays a
+  candidate, since a swap may name any of them.
+- **A voice palette** (0.31.0, claude-dubber C1). The user wanted a few voices for
+  a whole series, each shared by several characters (four men's voices and six
+  women's), and claude-dubber got it only by swapping every speaker with its own
+  script: 213 swaps for Xuyên Không, 45 for one part of Bọ Hung. **Cast only these
+  voices** (the Cast panel, and New project, so a preset saved from it keeps
+  it; `settings.voicePalette`, `cast_voices` `palette`) casts each gender from its
+  list and nothing else:
+  - its voices, in its order, go to the most-heard characters (a lead voice or a
+    clone to a character only, never a narrator);
+  - every other speaker, most-heard first, takes the voice whose speakers it
+    clashes with least, then each moves while a move lowers its clash. Two
+    speakers on one voice clash by 20 for each time one answers the other within
+    3 s, plus 2 for each minute both are heard in the same 2-minute window
+    (claude-dubber's own colouring, `PALETTE_TURN_GAP_MS`, `PALETTE_WINDOW_MS`);
+  - the notes name up to five pairs that still share a voice where they meet;
+  - a gender the palette leaves out is cast as usual, a voice kept for one main
+    character is never shared, and a speaker detected later takes the palette's
+    first built-in voice that is not a lead voice (a lead one only when the
+    palette has no other built-in, never a clone).
+- **Every speaker of a gender swapped by hand** keeps a built-in default voice for
+  that gender. An applied cast with every speaker swapped used to clear both
+  defaults, and claude-dubber set them back by hand on 44 parts (C5).
+- **A dub waiting in the queue takes its voices** where it waits until its voice
+  step starts (C2; RUN_QUEUE.md).
+
+### What speaker detection cannot tell apart
+
+- **The gender is read from the voice's pitch.** A man speaking high or in a
+  put-on voice reads as a woman: Mật Danh 006's clowns, Hầu Cô and Captain Sa Sa
+  were cast women's voices (2026-12-07). `get_speakers` says how sure each gender
+  is; set the right one with a swap, or `speakerGenders`.
+- **Alike voices share one speaker id.** In an animation one actor often voices
+  several characters, and characters with alike voices come out as one speaker.
+  On the two subtitle-read series of 2026-12, claude-dubber relabelled 7,696 of
+  8,186 lines of Mèo (64 characters) and 11,865 of 12,670 of Mật Danh 006 (69)
+  from the text (C14). Measured on Mèo against its labels:
+  - each detected speaker taken as its main character leaves 67.9 % of the lines
+    right, and moving every line's window 150–800 ms either way, or taking only
+    its first or second half, does no better;
+  - of 938 pairs of lines of two characters at most 0.5 s apart, 296 got the same
+    detected speaker, and in 244 of those the detection heard one speaker
+    throughout the 3 s around the change.
+
+  The voice prints themselves do not part those characters, so no rule over them
+  can; nor did any voice-print relabelling measured on Xuyên Không (2026-11-30:
+  six models, vocals only, thresholds, line clustering, anchors). The lines can
+  (who is addressed, names, turn-taking): set the speaker of a line in the
+  editor, or `adjust_lines` `speakerId`, before a series' parts are made. No code
+  changed for it.
 
 ## How it works
 
