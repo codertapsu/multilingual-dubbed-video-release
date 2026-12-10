@@ -194,7 +194,20 @@ gives every detected speaker a voice. The screen is in the
 - **The gender is read from the voice's pitch.** A man speaking high or in a
   put-on voice reads as a woman: Mật Danh 006's clowns, Hầu Cô and Captain Sa Sa
   were cast women's voices (2026-12-07). `get_speakers` says how sure each gender
-  is; set the right one with a swap, or `speakerGenders`.
+  is; set the right one with a swap, or with `cast_voices` `genders` (in the
+  editor: **Man** / **Woman** beside a speaker the cast asks about). A gender
+  you give is never asked about again. Where no speaker talks long enough to
+  compare voices with, pitch alone decides, and the cast does not trust a
+  woman's gender read that way: an animated Tôn Ngộ Không read female at 286 Hz
+  and was cast a woman's voice (claude-dubber C23). The cast lists such
+  speakers with their pitch and asks; a cast applied before anyone answers
+  leaves them the project's voice.
+- **Many speaker ids for few characters.** When a cast has at least twice as
+  many voices as the character sheet has characters, plus four, and 30 % of the
+  talk is past the most-heard as many, its notes offer to detect the speakers
+  again for that many (`detect_speakers` `numSpeakers`), or to give the lines
+  their character's id by the text (`adjust_lines` `speakerId`). An animated
+  short heard 60 ids for its 9 characters.
 - **Alike voices share one speaker id.** In an animation one actor often voices
   several characters, and characters with alike voices come out as one speaker.
   On the two subtitle-read series of 2026-12, claude-dubber relabelled 7,696 of
