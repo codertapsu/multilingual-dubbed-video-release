@@ -579,6 +579,12 @@ time; a cloud AI is used only when you choose it.
   you to check when its analysis went wrong (speaker detection failed, or the
   transcript still has repeated lines from a transcription loop), and the
   series screen says why.
+- **Closing card**: the “Còn tiếp · Phần N” (or “Hết”) card over the last
+  seconds of each part. **Automatic** draws it low in the picture, and above
+  the dub's burned-in subtitles when a line is still on screen then (a part
+  that ends on dialogue). **Top of the picture** always draws it at the top;
+  **None** leaves it out (the title card at the start stays). A part's own
+  settings in the studio change it later; it shows at the next render.
 
 What happens: the whole video is transcribed once (the Processing screen says
 so). The AI then picks each cut in a pause between lines, never in the middle of
